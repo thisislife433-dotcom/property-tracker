@@ -12,11 +12,11 @@ function fmtExact(amount) {
   return new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', minimumFractionDigits: 2 }).format(amount);
 }
 
-export default function PropertyPage({ params }) {
-  const property = getProperty(params.id);
+export default async function PropertyPage({ params }) {
+  const property = await getProperty(params.id);
   if (!property) notFound();
 
-  const outgoings = getOutgoings(params.id);
+  const outgoings = await getOutgoings(params.id);
 
   return (
     <div>

@@ -4,9 +4,8 @@ import { getProperty } from '@/lib/properties';
 import { getOutgoing } from '@/lib/outgoings';
 import OutgoingForm from '@/components/OutgoingForm';
 
-export default function EditOutgoingPage({ params }) {
-  const property = getProperty(params.id);
-  const outgoing = getOutgoing(params.outgoingId);
+export default async function EditOutgoingPage({ params }) {
+  const [property, outgoing] = await Promise.all([getProperty(params.id), getOutgoing(params.outgoingId)]);
   if (!property || !outgoing) notFound();
 
   return (

@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import { getProperty } from '@/lib/properties';
 import OutgoingForm from '@/components/OutgoingForm';
 
-export default function NewOutgoingPage({ params }) {
-  const property = getProperty(params.id);
+export default async function NewOutgoingPage({ params }) {
+  const property = await getProperty(params.id);
   if (!property) notFound();
 
   return (

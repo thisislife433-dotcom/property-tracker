@@ -5,8 +5,8 @@ function fmt(amount) {
   return new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 }).format(amount);
 }
 
-export default function DashboardPage() {
-  const properties = getProperties();
+export default async function DashboardPage() {
+  const properties = await getProperties();
   const totalAnnualCost = properties.reduce((sum, p) => sum + (p.annual_cost ?? 0), 0);
 
   return (

@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation';
 import { getProperty } from '@/lib/properties';
 import PropertyForm from '@/components/PropertyForm';
 
-export default function EditPropertyPage({ params }) {
-  const property = getProperty(params.id);
+export default async function EditPropertyPage({ params }) {
+  const property = await getProperty(params.id);
   if (!property) notFound();
 
   return (
