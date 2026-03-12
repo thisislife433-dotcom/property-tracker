@@ -1,0 +1,17 @@
+{
+  "name": "Property Tracker",
+  "short_name": "PropTracker",
+  "description": "Track your real estate properties and outgoings",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

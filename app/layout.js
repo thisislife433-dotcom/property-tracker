@@ -9,6 +9,18 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#0f172a" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="PropTracker" />
+        <link rel="apple-touch-icon" href="/icon.svg" />
+        <script dangerouslySetInnerHTML={{
+          __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js')); }`
+        }} />
+      </head>
       <body className="flex h-screen bg-slate-50 text-slate-800">
         <aside className="w-56 bg-slate-900 text-slate-100 flex flex-col shrink-0">
           <div className="px-6 py-5 border-b border-slate-700">

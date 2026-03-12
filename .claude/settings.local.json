@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls /c/Users/WJ/property-tracker/*.json 2>&1)"
+    ]
+  }
+}
